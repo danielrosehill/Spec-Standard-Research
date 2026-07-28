@@ -1,31 +1,49 @@
 # Spec Standard Research
 
-Research workspace for **specification standards** — the emerging formats and
-conventions used to describe a piece of software before it is written, and to
-hand that description to an agent or a human to implement.
+Is there a **bridge from natural language to a structured spec format** — and if
+not, what should the base of one look like?
 
-## Scope
+The premise: AI agents are transformatively good at acting on a spec, provided
+the spec is insanely specific. Voice is the practical way to get that specific —
+ten minutes of talking captures what a form never would. What's missing is the
+step between the mind-dump and something an agent can act on deterministically,
+in JSON or a format like it.
 
-Things this repo is for:
+The scope deliberately spans two cases that look different but start identically:
+a **development spec** (must do this, this is the platform, these are the
+features) and a **procurement spec** (a 2 TB NVMe from a quality manufacturer; a
+CRM with these must-haves, these deal-breakers, this budget, SaaS preferred over
+self-hosted). Whether one format serves both is itself one of the questions.
 
-- Surveying the standards themselves — what fields they define, how they are
-  structured, what tooling reads them.
-- Comparing them: overlap, incompatibilities, what each one assumes about the
-  workflow around it.
-- Worked examples — the same project specified under different standards, so the
-  differences show up concretely rather than in the abstract.
-- Notes on what actually worked in practice, including approaches that did not.
+## The brief
 
-## Layout
+- [`brief.mp3`](brief.mp3) — the original voice note (12:32)
+- [`brief-transcript.md`](brief-transcript.md) — verbatim ASR transcript
+- [`docs/research-brief.md`](docs/research-brief.md) — structured restatement
 
-Content is filed as it accumulates; folders are created when there is something
-to put in them.
+## Tasks
 
-| Path | Contents |
-|---|---|
-| `docs/` | Findings, comparisons, survey notes |
-| `examples/` | Worked specs and reference documents |
+**Task one — prior art.** What already exists? Has anyone defined a structure for
+specs, or built the natural-language-to-JSON bridge? Does one bridge serve both
+the development and procurement cases?
+
+**Task two — conditional on task one.** Only if nothing out there meets the need:
+define the base of a specification standard, plus the agent that sits between the
+voice note and the search agent. Two candidate topologies are on the table
+(single multimodal agent vs. transcribe-then-structure); which is more reliable
+is an open engineering question.
+
+Task one gates task two. Nothing gets designed until the survey says it needs to
+exist.
 
 ## Status
 
-Early — the survey has not been written yet.
+The survey has not been run yet. `docs/` and `examples/` fill up as it does.
+
+## A note on the audio
+
+`brief.mp3` doubles as a sample of the ThinkPad's internal microphone after gain
+control was added at boot, recorded next to a running white-noise machine (the
+apartment borders a construction site). Export settings for this kind of
+recording are worked out separately in
+[Audacity-Transcription-Export-Presets](https://github.com/danielrosehill/Audacity-Transcription-Export-Presets).
