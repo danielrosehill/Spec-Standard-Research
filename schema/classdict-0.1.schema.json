@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://danielrosehill.github.io/Spec-Standard-Research/schema/classdict-0.1.schema.json",
+  "title": "classdict 0.1",
+  "description": "Declares the typed attribute set for one class of subject. The identification-guide layer: which properties a spec of this class must supply.",
+  "type": "object",
+  "required": ["classdict_version", "class", "title", "applies_to_modes", "attributes"],
+  "additionalProperties": false,
+  "properties": {
+    "classdict_version": { "const": "classdict/0.1" },
+    "class": { "type": "string", "pattern": "^[a-z0-9]+(\\.[a-z0-9_]+)*$" },
+    "extends": { "type": "string", "pattern": "^[a-z0-9]+(\\.[a-z0-9_]+)*$" },
+    "title": { "type": "string", "minLength": 1 },
+    "description": { "type": "string" },
+    "applies_to_modes": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "enum": ["acquire", "build"] }
+    },
+    "attributes": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/attribute" }
+    },
+    "external_mappings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "unspsc": { "type": "string" },
+        "eclass": { "type": "string" },
+        "etim": { "type": "string" },
+        "schema_org": { "type": "string" },
+        "eotd": { "type": "string" }
+      }
+    }
+  },
+  "$defs": {
+    "attribute": {
+      "type": "object",
+      "required": ["key", "label", "datatype", "cardinality", "required_for_spec", "operators"],
+      "additionalProperties": false,
+      "properties": {
+        "key": { "type": "string", "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$" },
+        "label": { "type": "string", "minLength": 1 },
+        "datatype": { "enum": ["string", "number", "integer", "boolean", "enum", "quantity", "date", "uri"] },
+        "unit": { "type": "string" },
+        "enum_values": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "cardinality": { "enum": ["single", "multi"] },
+        "required_for_spec": { "type": "boolean" },
+        "operators": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "enum": ["eq", "neq", "gte", "lte", "gt", "lt", "in", "not_in", "contains", "exists", "between"] }
+        },
+        "description": { "type": "string" },
+        "maps_to": {
+          "type": "object",
+          "required": ["standard", "id"],
+          "additionalProperties": false,
+          "properties": {
+            "standard": { "type": "string" },
+            "id": { "type": "string" },
+            "uri": { "type": "string" }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "datatype": { "const": "enum" } }, "required": ["datatype"] },
+          "then": { "required": ["enum_values"] }
+        },
+        {
+          "if": { "properties": { "datatype": { "const": "quantity" } }, "required": ["datatype"] },
+          "then": { "required": ["unit"] }
+        }
+      ]
+    }
+  }
+}

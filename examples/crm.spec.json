@@ -1,0 +1,135 @@
+{
+  "spec_version": "intentspec/0.1",
+  "id": "018f2c74-5b2a-7e93-8c11-2f7d9e4a6c85",
+  "revision": 1,
+  "created": "2026-07-28T14:20:00+03:00",
+  "mode": "acquire",
+  "class": "software.saas.crm",
+  "title": "CRM selection (illustrative)",
+  "summary": "A CRM, with SaaS strongly preferred. Self-hosting is acceptable only as a last resort and only where the backup story is good. Vendor maturity and third-party sentiment matter as much as the feature list. This spec is illustrative: the brief used a CRM as a worked example of the format's shape rather than stating an actual procurement, so most of the requirement set is deliberately absent and surfaces as open questions instead of invented values.",
+  "status": "draft",
+
+  "source": {
+    "medium": "voice",
+    "uri": "../brief.mp3",
+    "transcript_uri": "../brief-transcript.md",
+    "captured_at": "2026-07-28T13:44:00+03:00",
+    "pipeline": [
+      { "stage": "transcription", "tool": "AssemblyAI", "model": "default", "version": "v2" },
+      { "stage": "structuring", "tool": "Claude Code", "model": "claude-opus-5", "version": "intentspec/0.1" }
+    ]
+  },
+
+  "requester": {
+    "name": "Daniel Rosehill",
+    "role": "sole trader"
+  },
+
+  "context": {
+    "country": "IL",
+    "currency": "ILS",
+    "languages": ["en", "he"]
+  },
+
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "statement": "The CRM shall be available as SaaS, or failing that as a self-hostable product.",
+      "tier": "must_have",
+      "weight": 0.9,
+      "attribute": "deployment",
+      "operator": "in",
+      "value": ["saas", "self_hosted"],
+      "value_notes": {
+        "saas": "The preferred outcome. Wanted first.",
+        "self_hosted": "A last resort only, and only if there is a good backup option. Acceptable rather than desired."
+      },
+      "rationale": "Willing to run it personally if nothing hosted fits, but the operational burden is real and is not sought.",
+      "provenance": {
+        "utterance": "my comment under on premise might might often be I would be open to running a CRM self hosted open but it's a last resource only if I really can find something that's SaaS and that has a good backup option.",
+        "derived": false,
+        "confidence": 0.92
+      }
+    },
+    {
+      "id": "REQ-002",
+      "statement": "Where the CRM is self-hosted, it shall have a documented backup and restore path.",
+      "tier": "deal_breaker",
+      "attribute": "data_export",
+      "operator": "eq",
+      "value": true,
+      "rationale": "Conditional on REQ-001 resolving to self-hosting; stated as the precondition that would make self-hosting acceptable at all.",
+      "provenance": {
+        "utterance": "it's a last resource only if I really can find something that's SaaS and that has a good backup option.",
+        "derived": true,
+        "confidence": 0.55
+      },
+      "verification": {
+        "method": "documentation",
+        "evidence_required": ["Vendor or project documentation covering backup and restore"],
+        "sufficient": "any"
+      },
+      "depends_on": ["REQ-001"]
+    }
+  ],
+
+  "review_checks": [
+    {
+      "question": "Has anyone described this as a good tool that is still early-stage or unstable?",
+      "concern": "maturity",
+      "disqualifying": false
+    },
+    {
+      "question": "How large is the company behind it, and is it likely to still exist in three years?",
+      "concern": "vendor_stability",
+      "disqualifying": false
+    }
+  ],
+
+  "vendor": {
+    "min_size": "any",
+    "certifications_preferred": ["SOC 2"],
+    "notes": "Certifications are a nice signal rather than a gate — the requester's own expectation is that products in this bracket usually do not have them."
+  },
+
+  "output": {
+    "format": "shortlist",
+    "justification_required": true,
+    "include_rejected": true
+  },
+
+  "open_questions": [
+    {
+      "id": "OQ-001",
+      "question": "How many seats? The class dictionary marks 'seats' as required_for_spec and it drives pricing more than any feature.",
+      "blocking": true,
+      "relates_to": []
+    },
+    {
+      "id": "OQ-002",
+      "question": "What is the budget, and is it monthly or annual?",
+      "blocking": true,
+      "relates_to": []
+    },
+    {
+      "id": "OQ-003",
+      "question": "Which communities count as trusted for third-party sentiment? The brief refers to trusted subreddits and reviewers without naming any, so trusted_sources is deliberately empty rather than guessed.",
+      "blocking": false,
+      "relates_to": []
+    },
+    {
+      "id": "OQ-004",
+      "question": "What are the actual must-have, nice-to-have and deal-breaker features? None were stated — the CRM was used as an illustration of the tiering mechanism rather than as a live requirement set.",
+      "blocking": true,
+      "relates_to": ["REQ-001"]
+    },
+    {
+      "id": "OQ-005",
+      "question": "Which existing tools have already been tried and rejected? prior_art is empty for want of an answer, and it is usually the highest-signal section.",
+      "blocking": false,
+      "relates_to": []
+    }
+  ],
+
+  "notes": "Illustrative example. REQ-002 carries derived: true with low confidence because 'a good backup option' was mapped onto the data_export attribute by inference, not by statement — exactly the kind of mapping that should be reviewed rather than trusted."
+}

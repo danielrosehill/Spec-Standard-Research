@@ -1,0 +1,113 @@
+{
+  "classdict_version": "classdict/0.1",
+  "class": "hardware.storage.ssd.nvme",
+  "title": "NVMe solid-state drive",
+  "description": "Internal NVMe SSDs on the M.2 or U.2 form factors. Attribute set kept to what a buyer actually discriminates on, not to what a datasheet contains.",
+  "applies_to_modes": ["acquire"],
+  "external_mappings": {
+    "unspsc": "43201827",
+    "schema_org": "Product"
+  },
+  "attributes": [
+    {
+      "key": "capacity",
+      "label": "Capacity",
+      "datatype": "quantity",
+      "unit": "GB",
+      "cardinality": "single",
+      "required_for_spec": true,
+      "operators": ["eq", "gte", "lte", "between"],
+      "description": "Marketed capacity in decimal GB, as sold rather than as formatted."
+    },
+    {
+      "key": "form_factor",
+      "label": "Form factor",
+      "datatype": "enum",
+      "enum_values": ["m2_2230", "m2_2242", "m2_2260", "m2_2280", "m2_22110", "u2", "add_in_card"],
+      "cardinality": "single",
+      "required_for_spec": true,
+      "operators": ["eq", "in"],
+      "description": "Physical size. Almost always a fact of the host machine rather than a preference."
+    },
+    {
+      "key": "interface",
+      "label": "Interface",
+      "datatype": "enum",
+      "enum_values": ["pcie_gen3_x4", "pcie_gen4_x4", "pcie_gen5_x4", "sata"],
+      "cardinality": "single",
+      "required_for_spec": true,
+      "operators": ["eq", "in", "gte"]
+    },
+    {
+      "key": "nand_type",
+      "label": "NAND type",
+      "datatype": "enum",
+      "enum_values": ["slc", "mlc", "tlc", "qlc"],
+      "cardinality": "single",
+      "required_for_spec": false,
+      "operators": ["eq", "in", "not_in"],
+      "description": "The usual proxy for sustained-write behaviour and endurance."
+    },
+    {
+      "key": "dram_cache",
+      "label": "DRAM cache",
+      "datatype": "boolean",
+      "cardinality": "single",
+      "required_for_spec": false,
+      "operators": ["eq"],
+      "description": "DRAM-less drives are cheaper and degrade differently under sustained load."
+    },
+    {
+      "key": "endurance",
+      "label": "Rated endurance",
+      "datatype": "quantity",
+      "unit": "TBW",
+      "cardinality": "single",
+      "required_for_spec": false,
+      "operators": ["gte", "between"]
+    },
+    {
+      "key": "sequential_read",
+      "label": "Sequential read",
+      "datatype": "quantity",
+      "unit": "MB/s",
+      "cardinality": "single",
+      "required_for_spec": false,
+      "operators": ["gte", "between"]
+    },
+    {
+      "key": "sequential_write",
+      "label": "Sequential write",
+      "datatype": "quantity",
+      "unit": "MB/s",
+      "cardinality": "single",
+      "required_for_spec": false,
+      "operators": ["gte", "between"]
+    },
+    {
+      "key": "warranty_years",
+      "label": "Warranty",
+      "datatype": "integer",
+      "cardinality": "single",
+      "required_for_spec": false,
+      "operators": ["gte"]
+    },
+    {
+      "key": "heatsink",
+      "label": "Integrated heatsink",
+      "datatype": "boolean",
+      "cardinality": "single",
+      "required_for_spec": false,
+      "operators": ["eq"],
+      "description": "Usually disqualifying in a laptop, desirable in a desktop."
+    },
+    {
+      "key": "manufacturer",
+      "label": "Manufacturer",
+      "datatype": "string",
+      "cardinality": "single",
+      "required_for_spec": false,
+      "operators": ["eq", "in", "not_in"]
+    }
+  ]
+}

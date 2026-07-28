@@ -1,0 +1,110 @@
+{
+  "classdict_version": "classdict/0.1",
+  "class": "software.saas.crm",
+  "extends": "software.saas",
+  "title": "Customer relationship management software",
+  "description": "CRM products, whether vendor-hosted or self-hostable. Attributes are the axes buyers screen on before trialling anything.",
+  "applies_to_modes": ["acquire"],
+  "external_mappings": {
+    "unspsc": "43232306",
+    "schema_org": "SoftwareApplication"
+  },
+  "attributes": [
+    {
+      "key": "deployment",
+      "label": "Deployment model",
+      "datatype": "enum",
+      "enum_values": ["saas", "self_hosted", "hybrid", "on_premise"],
+      "cardinality": "multi",
+      "required_for_spec": true,
+      "operators": ["eq", "in", "not_in"],
+      "description": "Multi-valued because acceptable-set is the normal buyer position, not a single choice."
+    },
+    {
+      "key": "pricing_model",
+      "label": "Pricing model",
+      "datatype": "enum",
+      "enum_values": ["free", "flat", "per_user", "usage", "tiered", "perpetual_licence"],
+      "cardinality": "multi",
+      "required_for_spec": false,
+      "operators": ["eq", "in", "not_in"]
+    },
+    {
+      "key": "licence",
+      "label": "Licence",
+      "datatype": "enum",
+      "enum_values": ["proprietary", "open_source", "source_available"],
+      "cardinality": "single",
+      "required_for_spec": false,
+      "operators": ["eq", "in"]
+    },
+    {
+      "key": "api",
+      "label": "Public API",
+      "datatype": "boolean",
+      "cardinality": "single",
+      "required_for_spec": false,
+      "operators": ["eq"]
+    },
+    {
+      "key": "data_export",
+      "label": "Full data export",
+      "datatype": "boolean",
+      "cardinality": "single",
+      "required_for_spec": false,
+      "operators": ["eq"],
+      "description": "Whether the buyer can leave with their data. The usual lock-in test."
+    },
+    {
+      "key": "sso",
+      "label": "SSO",
+      "datatype": "enum",
+      "enum_values": ["none", "oauth", "saml", "oidc", "scim"],
+      "cardinality": "multi",
+      "required_for_spec": false,
+      "operators": ["in", "contains"]
+    },
+    {
+      "key": "data_residency",
+      "label": "Data residency",
+      "datatype": "string",
+      "cardinality": "multi",
+      "required_for_spec": false,
+      "operators": ["in", "contains"],
+      "description": "ISO 3166-1 alpha-2 codes for regions the vendor will host in."
+    },
+    {
+      "key": "integrations",
+      "label": "Integrations",
+      "datatype": "string",
+      "cardinality": "multi",
+      "required_for_spec": false,
+      "operators": ["contains", "in"]
+    },
+    {
+      "key": "seats",
+      "label": "Seats",
+      "datatype": "integer",
+      "cardinality": "single",
+      "required_for_spec": true,
+      "operators": ["eq", "gte", "lte", "between"],
+      "description": "How many people will use it. Drives pricing more than any feature."
+    },
+    {
+      "key": "mobile_app",
+      "label": "Mobile app",
+      "datatype": "boolean",
+      "cardinality": "single",
+      "required_for_spec": false,
+      "operators": ["eq"]
+    },
+    {
+      "key": "custom_fields",
+      "label": "Custom fields",
+      "datatype": "boolean",
+      "cardinality": "single",
+      "required_for_spec": false,
+      "operators": ["eq"]
+    }
+  ]
+}

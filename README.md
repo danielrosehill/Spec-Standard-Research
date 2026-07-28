@@ -31,8 +31,8 @@ starts. The end product is a PDF, rendered with Typst from source held here.
 | 1 | **Capture** — talk through the problem | `brief.mp3` | done |
 | 2 | **Context** — transcribe, then clean up into something usable cold | `brief-transcript.md`, `docs/research-brief.md` | done |
 | 3 | **Survey** — task one: what already exists | [`docs/prior-art-survey.md`](docs/prior-art-survey.md) | done |
-| 4 | **Proposal** — task two: the format itself, as a data dictionary | `docs/` | next |
-| 5 | **Render** — the proposed format as a typeset document | `typst/` → `pdf/` | after 4 |
+| 4 | **Proposal** — task two: the format itself, as a data dictionary | [`docs/data-dictionary.md`](docs/data-dictionary.md), [`schema/`](schema/), [`examples/`](examples/) | done |
+| 5 | **Render** — the proposed format as a typeset document | `typst/` → `pdf/` | next |
 
 **Survey verdict: nothing occupies this position, so task two is unblocked.**
 The spec-driven-development wave produces prose, not data — GitHub Spec Kit's
@@ -57,6 +57,40 @@ vs. transcribe-then-structure); the survey turned up independent support for the
 second from the NL→structured literature, but it stays an open question.
 
 The PDF is the data dictionary, typeset.
+
+## The proposed format
+
+Working name **`intentspec/0.1`** — provisional, and see the note in the
+dictionary about its overlap with AP2's *Intent Mandate*.
+
+Two layers. A domain-independent **envelope** carries what is true of wanting
+anything: budget, tiers, deal-breakers, trusted sources, locale, timeline. A
+**class dictionary** declares the typed attribute set for one class of subject.
+That structure comes from the survey — ECLASS, ETIM and ISO 22745 all
+independently concluded attribute sets are per-class — and it dissolves the
+"one format or two?" question into *one envelope, many class dictionaries*.
+`mode: acquire | build` is a flag on the envelope, not a second format.
+
+Three principles carry most of the weight:
+
+- **Structuring is lossy, and the loss must be recoverable.** `summary` keeps the
+  whole intent in prose and is never dropped; every requirement carries
+  `provenance.utterance`, the words actually spoken.
+- **A screening gate is not a weighted criterion.** `deal_breaker` disqualifies;
+  `must_have` is scored.
+- **The agent may not invent.** Underspecification becomes an `open_question`
+  with a stated `default_if_unanswered`.
+
+| Path | What it is |
+|---|---|
+| [`docs/data-dictionary.md`](docs/data-dictionary.md) | Field-by-field dictionary — types, requiredness, meaning, and the known gaps in 0.1 |
+| [`schema/`](schema/) | Normative JSON Schema (draft 2020-12) for both document types |
+| [`examples/`](examples/) | Two class dictionaries and two worked specs, quoting the brief transcript verbatim as provenance |
+| [`scripts/validate.py`](scripts/validate.py) | Validates examples, plus the cross-document rules JSON Schema can't express |
+
+```bash
+python3 scripts/validate.py    # needs jsonschema
+```
 
 ## Conventions
 

@@ -1,0 +1,166 @@
+{
+  "spec_version": "intentspec/0.1",
+  "id": "018f2c74-1a3e-7b51-9d02-6e4c8a1f5b73",
+  "revision": 1,
+  "created": "2026-07-28T14:20:00+03:00",
+  "mode": "acquire",
+  "class": "hardware.storage.ssd.nvme",
+  "title": "2 TB NVMe for the ThinkPad",
+  "summary": "A 2 TB NVMe SSD to replace the laptop's nearly-full drive. M.2 2280. Not a gaming workload, so value per gigabyte matters more than peak sequential speed, but not at the cost of buying a budget brand — a quality manufacturer is wanted. Purchase would happen in the US during a three-week trip, which makes US retailers the practical channel.",
+  "status": "draft",
+
+  "source": {
+    "medium": "voice",
+    "uri": "../brief.mp3",
+    "transcript_uri": "../brief-transcript.md",
+    "captured_at": "2026-07-28T13:44:00+03:00",
+    "pipeline": [
+      { "stage": "transcription", "tool": "AssemblyAI", "model": "default", "version": "v2" },
+      { "stage": "structuring", "tool": "Claude Code", "model": "claude-opus-5", "version": "intentspec/0.1" }
+    ]
+  },
+
+  "requester": {
+    "name": "Daniel Rosehill",
+    "role": "sole trader"
+  },
+
+  "context": {
+    "country": "IL",
+    "currency": "ILS",
+    "languages": ["en", "he"],
+    "availability_windows": [
+      {
+        "country": "US",
+        "notes": "Three weeks in the US during summer 2026. Exact dates not stated — see OQ-002. This window is what makes US retailers a legitimate answer rather than a theoretical one."
+      }
+    ]
+  },
+
+  "timeline": {
+    "urgency": "weeks",
+    "blocking": "Laptop is almost out of storage."
+  },
+
+  "fixed_attributes": {
+    "form_factor": "m2_2280"
+  },
+
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "statement": "The drive shall provide at least 2 TB of capacity.",
+      "tier": "deal_breaker",
+      "attribute": "capacity",
+      "operator": "gte",
+      "value": 2000,
+      "unit": "GB",
+      "rationale": "Replacing a drive that is already nearly full; anything smaller repeats the problem.",
+      "provenance": {
+        "utterance": "So you know, my spec might be okay, it's NVMe. I need two terabytes.",
+        "derived": false,
+        "confidence": 0.98
+      }
+    },
+    {
+      "id": "REQ-002",
+      "statement": "The drive shall favour value per gigabyte over peak sequential performance.",
+      "tier": "nice_to_have",
+      "weight": 0.6,
+      "rationale": "No gaming workload, so the top of the performance range is not worth paying for.",
+      "provenance": {
+        "utterance": "I don't game. I'm not particularly looking for like the ultra fastest. I'm looking for decent value for capacity.",
+        "derived": false,
+        "confidence": 0.95
+      },
+      "verification": {
+        "method": "vendor_claim",
+        "evidence_required": ["Current retail price per GB against class median"],
+        "sufficient": "any"
+      }
+    },
+    {
+      "id": "REQ-003",
+      "statement": "The drive shall come from an established manufacturer rather than a budget brand.",
+      "tier": "must_have",
+      "weight": 0.85,
+      "rationale": "Reliability of the storage matters more than the last few percent of price.",
+      "provenance": {
+        "utterance": "But I don't want to go with a, you know, a budget brand. I want to go with quality manufacturer.",
+        "derived": false,
+        "confidence": 0.95
+      },
+      "verification": {
+        "method": "third_party_review",
+        "evidence_required": ["Established presence in the category", "Warranty terms and RMA reputation"],
+        "sufficient": "all"
+      }
+    },
+    {
+      "id": "REQ-004",
+      "statement": "The drive shall be compatible with the requester's ThinkPad.",
+      "tier": "deal_breaker",
+      "rationale": "Explicitly requested as a check on any recommendation.",
+      "provenance": {
+        "utterance": "And I might add to that some details like the motherboard, the ThinkPad that I have and add to that prompt just like ensure compatibility.",
+        "derived": false,
+        "confidence": 0.9
+      },
+      "verification": {
+        "method": "documentation",
+        "evidence_required": ["Machine's maintenance manual or spec sheet confirming slot type, keying and supported PCIe generation"],
+        "sufficient": "any"
+      },
+      "depends_on": []
+    }
+  ],
+
+  "vendor": {
+    "quality_tier": "quality",
+    "notes": "Stated as a preference for a quality manufacturer over a budget brand; no specific vendors named or excluded."
+  },
+
+  "search_scope": {
+    "channels": ["newegg", "amazon"],
+    "regions": ["US"],
+    "notes": "US channels are preferred because the purchase would happen during the US trip. Israeli retailers (Ivory, KSP) are reachable in principle but are geo-fenced, defend against scraping, and have far thinner agent tooling — treat them as a fallback requiring a residential-IP route rather than as a primary channel."
+  },
+
+  "output": {
+    "format": "ranked_list",
+    "count": 3,
+    "justification_required": true,
+    "comparison_axes": ["price per GB", "endurance", "sustained write behaviour", "warranty"]
+  },
+
+  "open_questions": [
+    {
+      "id": "OQ-001",
+      "question": "Which ThinkPad model and generation? Needed to confirm slot length, keying and the PCIe generation the machine actually negotiates.",
+      "blocking": true,
+      "relates_to": ["REQ-004"]
+    },
+    {
+      "id": "OQ-002",
+      "question": "What are the dates of the US trip? Determines whether delivery inside the window is feasible.",
+      "blocking": false,
+      "relates_to": []
+    },
+    {
+      "id": "OQ-003",
+      "question": "What is the budget ceiling? No figure was stated, so nothing can be screened on price.",
+      "blocking": false,
+      "relates_to": [],
+      "default_if_unanswered": "Rank on value and present the price range without screening."
+    },
+    {
+      "id": "OQ-004",
+      "question": "Which PCIe generation is required? The class dictionary marks 'interface' as required_for_spec and it was not stated.",
+      "blocking": false,
+      "relates_to": ["REQ-004"],
+      "default_if_unanswered": "Assume the host's maximum once OQ-001 is answered."
+    }
+  ],
+
+  "notes": "Character offsets into the transcript are omitted throughout: the transcript is the ASR output verbatim and offsets were not computed. Every utterance quoted here appears in brief-transcript.md."
+}

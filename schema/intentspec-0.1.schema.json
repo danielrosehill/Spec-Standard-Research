@@ -1,0 +1,322 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://danielrosehill.github.io/Spec-Standard-Research/schema/intentspec-0.1.schema.json",
+  "title": "intentspec 0.1",
+  "description": "A structured statement of what someone wants, sufficient for an agent to find it or build it. See docs/data-dictionary.md.",
+  "type": "object",
+  "required": ["spec_version", "id", "revision", "created", "mode", "class", "title", "summary", "status", "requirements"],
+  "additionalProperties": false,
+  "properties": {
+    "spec_version": { "const": "intentspec/0.1" },
+    "id": { "type": "string", "format": "uuid" },
+    "revision": { "type": "integer", "minimum": 1 },
+    "created": { "type": "string", "format": "date-time" },
+    "updated": { "type": "string", "format": "date-time" },
+    "mode": { "enum": ["acquire", "build"] },
+    "class": { "type": "string", "pattern": "^[a-z0-9]+(\\.[a-z0-9_]+)*$" },
+    "title": { "type": "string", "minLength": 1 },
+    "summary": { "type": "string", "minLength": 1 },
+    "status": { "enum": ["draft", "confirmed", "active", "fulfilled", "abandoned"] },
+
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "medium": { "enum": ["voice", "text", "conversation", "document"] },
+        "uri": { "type": "string" },
+        "transcript_uri": { "type": "string" },
+        "captured_at": { "type": "string", "format": "date-time" },
+        "pipeline": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "stage": { "type": "string" },
+              "tool": { "type": "string" },
+              "model": { "type": "string" },
+              "version": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+
+    "requester": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "organisation": { "type": "string" },
+        "on_behalf_of": { "type": "string" }
+      }
+    },
+
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "country": { "type": "string", "pattern": "^[A-Z]{2}$" },
+        "city": { "type": "string" },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "languages": { "type": "array", "items": { "type": "string" } },
+        "availability_windows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["country"],
+            "additionalProperties": false,
+            "properties": {
+              "from": { "type": "string", "format": "date" },
+              "to": { "type": "string", "format": "date" },
+              "country": { "type": "string", "pattern": "^[A-Z]{2}$" },
+              "notes": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "target": { "type": "number", "minimum": 0 },
+        "max": { "type": "number", "minimum": 0 },
+        "period": { "enum": ["one_time", "monthly", "annual"] },
+        "basis": { "enum": ["total", "per_user", "per_unit", "per_seat"] },
+        "flexibility": { "enum": ["hard", "soft", "negotiable"] },
+        "notes": { "type": "string" }
+      }
+    },
+
+    "quantity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": { "type": "number" },
+        "unit": { "type": "string" },
+        "min": { "type": "number" },
+        "max": { "type": "number" }
+      }
+    },
+
+    "timeline": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "needed_by": { "type": "string", "format": "date" },
+        "urgency": { "enum": ["immediate", "weeks", "months", "exploratory"] },
+        "blocking": { "type": "string" }
+      }
+    },
+
+    "requirements": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/requirement" }
+    },
+
+    "exclusions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/exclusion" }
+    },
+
+    "prior_art": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "outcome"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string" },
+          "outcome": { "enum": ["rejected", "outgrown", "current", "evaluated", "abandoned"] },
+          "reason": { "type": "string" },
+          "period": { "type": "string" }
+        }
+      }
+    },
+
+    "fixed_attributes": { "type": "object" },
+
+    "trusted_sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "identifier"],
+        "additionalProperties": false,
+        "properties": {
+          "type": { "enum": ["subreddit", "forum", "publication", "person", "benchmark", "certification_body", "community"] },
+          "identifier": { "type": "string" },
+          "weight": { "type": "number", "minimum": 0, "maximum": 1 },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+
+    "review_checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["question", "concern"],
+        "additionalProperties": false,
+        "properties": {
+          "question": { "type": "string" },
+          "concern": { "enum": ["maturity", "reliability", "support", "vendor_stability", "hidden_cost", "lock_in", "security", "performance"] },
+          "disqualifying": { "type": "boolean" }
+        }
+      }
+    },
+
+    "vendor": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "min_size": { "enum": ["any", "startup", "established", "enterprise"] },
+        "certifications_required": { "type": "array", "items": { "type": "string" } },
+        "certifications_preferred": { "type": "array", "items": { "type": "string" } },
+        "exclude_countries": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z]{2}$" } },
+        "quality_tier": { "enum": ["any", "value", "quality", "premium"] },
+        "notes": { "type": "string" }
+      }
+    },
+
+    "search_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "channels": { "type": "array", "items": { "type": "string" } },
+        "exclude_channels": { "type": "array", "items": { "type": "string" } },
+        "regions": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z]{2}$" } },
+        "notes": { "type": "string" }
+      }
+    },
+
+    "acceptance": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "statement"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^AC-[0-9]{3}$" },
+          "statement": { "type": "string" },
+          "measurable": { "type": "boolean" },
+          "satisfies": { "type": "array", "items": { "type": "string", "pattern": "^REQ-[0-9]{3}$" } }
+        }
+      }
+    },
+
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "format": { "enum": ["ranked_list", "comparison_table", "single_recommendation", "shortlist", "report"] },
+        "count": { "type": "integer", "minimum": 1 },
+        "justification_required": { "type": "boolean" },
+        "comparison_axes": { "type": "array", "items": { "type": "string" } },
+        "include_rejected": { "type": "boolean" }
+      }
+    },
+
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "question", "blocking"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^OQ-[0-9]{3}$" },
+          "question": { "type": "string" },
+          "blocking": { "type": "boolean" },
+          "relates_to": { "type": "array", "items": { "type": "string" } },
+          "default_if_unanswered": {}
+        }
+      }
+    },
+
+    "notes": { "type": "string" }
+  },
+
+  "allOf": [
+    {
+      "if": { "properties": { "mode": { "const": "build" } }, "required": ["mode"] },
+      "then": {
+        "properties": {
+          "search_scope": false,
+          "vendor": false
+        }
+      }
+    },
+    {
+      "if": { "properties": { "mode": { "const": "acquire" } }, "required": ["mode"] },
+      "then": { "properties": { "acceptance": false } }
+    },
+    {
+      "if": { "properties": { "status": { "enum": ["confirmed", "active", "fulfilled"] } }, "required": ["status"] },
+      "then": { "properties": { "requirements": { "minItems": 1 } } }
+    }
+  ],
+
+  "$defs": {
+    "provenance": {
+      "type": "object",
+      "required": ["derived"],
+      "additionalProperties": false,
+      "properties": {
+        "utterance": { "type": "string" },
+        "char_start": { "type": "integer", "minimum": 0 },
+        "char_end": { "type": "integer", "minimum": 0 },
+        "derived": { "type": "boolean" },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+      },
+      "if": { "properties": { "derived": { "const": false } } },
+      "then": { "required": ["derived", "utterance"] }
+    },
+
+    "requirement": {
+      "type": "object",
+      "required": ["id", "statement", "tier", "provenance"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^REQ-[0-9]{3}$" },
+        "statement": { "type": "string", "minLength": 1 },
+        "tier": { "enum": ["deal_breaker", "must_have", "nice_to_have", "indifferent"] },
+        "weight": { "type": "number", "minimum": 0, "maximum": 1 },
+        "attribute": { "type": "string" },
+        "operator": { "enum": ["eq", "neq", "gte", "lte", "gt", "lt", "in", "not_in", "contains", "exists", "between"] },
+        "value": {},
+        "unit": { "type": "string" },
+        "value_notes": { "type": "object", "additionalProperties": { "type": "string" } },
+        "rationale": { "type": "string" },
+        "provenance": { "$ref": "#/$defs/provenance" },
+        "verification": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "method": { "enum": ["vendor_claim", "documentation", "third_party_review", "hands_on", "certification", "benchmark"] },
+            "evidence_required": { "type": "array", "items": { "type": "string" } },
+            "sufficient": { "enum": ["any", "all"] }
+          }
+        },
+        "depends_on": { "type": "array", "items": { "type": "string", "pattern": "^REQ-[0-9]{3}$" } }
+      },
+      "dependentRequired": { "attribute": ["operator"] }
+    },
+
+    "exclusion": {
+      "type": "object",
+      "required": ["id", "scope", "target", "hardness", "provenance"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^EXC-[0-9]{3}$" },
+        "scope": { "enum": ["vendor", "product", "technology", "category", "country"] },
+        "target": { "type": "string" },
+        "hardness": { "enum": ["hard", "soft"] },
+        "reason": { "type": "string" },
+        "provenance": { "$ref": "#/$defs/provenance" }
+      }
+    }
+  }
+}
