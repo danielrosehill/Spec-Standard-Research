@@ -21,7 +21,18 @@ self-hosted). Whether one format serves both is itself one of the questions.
 - [`brief-transcript.md`](brief-transcript.md) — verbatim ASR transcript
 - [`docs/research-brief.md`](docs/research-brief.md) — structured restatement
 
-## Tasks
+## Pipeline
+
+The repo runs in stages, each one leaving its output on disk before the next
+starts. The end product is a PDF, rendered with Typst from source held here.
+
+| # | Stage | Output | State |
+|---|---|---|---|
+| 1 | **Capture** — talk through the problem | `brief.mp3` | done |
+| 2 | **Context** — transcribe, then clean up into something usable cold | `brief-transcript.md`, `docs/research-brief.md` | done |
+| 3 | **Survey** — task one: what already exists | `docs/` | not started |
+| 4 | **Proposal** — task two, only if the survey says it's needed | `docs/` | gated on 3 |
+| 5 | **Render** — findings and proposal as a typeset document | `typst/` → `pdf/` | gated on 3 |
 
 **Task one — prior art.** What already exists? Has anyone defined a structure for
 specs, or built the natural-language-to-JSON bridge? Does one bridge serve both
@@ -34,11 +45,14 @@ voice note and the search agent. Two candidate topologies are on the table
 is an open engineering question.
 
 Task one gates task two. Nothing gets designed until the survey says it needs to
-exist.
+exist — and the PDF reports whichever of the two outcomes the survey produces.
 
-## Status
+## Conventions
 
-The survey has not been run yet. `docs/` and `examples/` fill up as it does.
+- Typst source lives in `typst/`; the rendered PDF is committed to `pdf/`.
+  It cannot go in `build/` or `dist/` — the global gitignore drops both.
+- Markdown in `docs/` is the working record and the source of truth; the Typst
+  document is a rendering of it, not a parallel draft.
 
 ## A note on the audio
 
